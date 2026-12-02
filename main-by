@@ -1,6 +1,13 @@
-import os
 
-print("TikTok Bot is running...")
+import yt_dlp
 
-# هنا هنحط كود البوت بعد كده
-# البوت جاهز للتشغيل على السيرفر
+def download_tiktok(url):
+    options = {
+        'format': 'mp4[height<=720]/best[height<=720]',
+        'outtmpl': 'video_720.mp4',
+        'quiet': False,
+        'noplaylist': True,
+    }
+    with yt_dlp.YoutubeDL(options) as ydl:
+        ydl.download([url])
+    print("تم التنزيل بجودة 720")
